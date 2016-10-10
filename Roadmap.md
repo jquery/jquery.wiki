@@ -1,6 +1,6 @@
-## jQuery 3.1.1
+## jQuery 3.2.0
 
-See issue tracker for [3.1.1 tickets](https://github.com/jquery/jquery/issues?q=is%3Aissue+milestone%3A3.1.1).
+See issue tracker for [3.2.0 tickets](https://github.com/jquery/jquery/issues?q=is%3Aissue+milestone%3A3.2.0).
 
 ## Ongoing work and applicable principles
 
