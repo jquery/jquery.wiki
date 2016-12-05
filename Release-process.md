@@ -1,8 +1,8 @@
 * Ensure all milestoned issues/PRs are closed, or reassign to new milestone
 * Verify good Testswarm results (alternatively, run all browsers locally)
   - http://swarm.jquery.org/project/jquery
-* Run the jQuery Weekly job. Restart any failed Android jobs; if they can't succeed on TestSwarm+BrowserStack, verify no breakages manually.
-  - http://swarm.jquery.org/project/jqueryweekly
+* Run the jQuery Periodic job. Restart any failed Android jobs; if they can't succeed on TestSwarm+BrowserStack, verify no breakages manually.
+  - http://swarm.jquery.org/project/jqueryperiodic
 * Run any release-only tests, such as those in the `test/integration` folder.
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
   - Get recent authors with `grunt authors`
