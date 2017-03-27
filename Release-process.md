@@ -4,6 +4,7 @@
 * Run the jQuery Periodic job. Restart any failed Android jobs; if they can't succeed on TestSwarm+BrowserStack, verify no breakages manually.
   - http://swarm.jquery.org/project/jqueryperiodic
 * Run any release-only tests, such as those in the `test/integration` folder.
+* Run tests for custom builds: -sizzle and slim build (-ajax,-effects).
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
   - Get recent authors with `grunt authors`
   - Look for *bad* names/emails and update `.mailmap` using real data from CLA sheet if needed
