@@ -64,6 +64,15 @@ Browsers have inconsistencies with their implementations of `querySelectorAll`, 
 * [trac-9690: nth-child + class does not work in Firefox 5](http://bugs.jquery.com/ticket/9690)
 * [gh-2670: :target doesn't match elements on initial page load in Chrome and Firefox](https://github.com/jquery/jquery/issues/2679)
 
+## Focus and Blur Event Order
+
+The `focus`, `blur`, `focusin`, and `focusout` events occur in different orders in different browsers, and it is not practical for jQuery to impose a consistent order--especially when most browsers do not follow any standard. In addition, IE11 `focus` and `blur` events are asynchronous; the events don't fire on the same thread as where they are triggered. 
+
+**For further reference**:
+
+* [gh-3123: Shim focusin/focusout in all browsers?](https://github.com/jquery/jquery/issues/3123)
+* [W3C Focus Event Order](https://w3c.github.io/uievents/#events-focusevent-event-order)
+
 ## Inline Event Handlers
 
 In general, inline event handlers are incredibly hard to work with and should not be used. In nearly all cases, issues involving inline event handlers are out of scope. Inline handlers do not behave the same way as event handlers added with the standard DOM `addEventListener` method.
