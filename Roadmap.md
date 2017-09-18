@@ -60,6 +60,8 @@ See issue tracker for [3.3.0 tickets](https://github.com/jquery/jquery/issues?q=
 * [ ] Investigate implementing jQuery (specifically .init) as an Array subclass
   - See [gh-1754](https://github.com/jquery/jquery/issues/1754) for background
 
+* [ ] Remove grunt-npmcopy and pull dependencies from `node_modules`.
+
 
 ## Ongoing browser vendor conversations
 
