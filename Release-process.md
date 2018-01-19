@@ -20,7 +20,6 @@
   - Highlight major changes and reason for release
   - Add contributor list generated above
   - Add changelog generated above
-  - **3.3.0: note lack of support for Phantom JS 1.x**
 * Publish post on http://blog.jquery.com
 * Tweet the release on http://twitter.com
 
