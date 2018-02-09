@@ -1,1 +1,1 @@
-This wiki is used to track practices for the jQuery Core project. See the list at right for the current pages.
+This wiki is used to track practices for the jQuery Core project. See the list at right for the current pages. It's recommended to learn ReactJS and head away from this ancient library
