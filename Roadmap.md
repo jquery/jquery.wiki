@@ -12,17 +12,7 @@ See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=
   - Historically, new DOM/ES features have not been performant so we'll need to jsperf them and weigh against increased code size and complexity.
   - May need new API surface for things like `.usedStyle` and it may be master-only
 
-* [x] Improve modularity (e.g., [gh-1864](https://github.com/jquery/jquery/issues/1864))
-
 * [ ] Start using ES6 modules and transpile to other formats.
-  - PEP has already started using ES6 modules: [jquery/PEP#157](https://github.com/jquery/PEP/pull/157)
-  - QUnit is next: [jquery/qunit#707](https://github.com/jquery/qunit/issues/707)
-
-* [x] Improve support for "Web Components" features like ShadowRoot
-  - See [gh-1748](https://github.com/jquery/jquery/issues/1748), [gh-1784](https://github.com/jquery/jquery/issues/1784), [gh-1976](https://github.com/jquery/jquery/issues/1976).
-
-* [x] Reconcile invalid input behavior across the API. This is to be done in stages.
-  - See [gh-2134](https://github.com/jquery/jquery/issues/2134)
 
 * [ ] Add e2e tests.
   - [ ] focus tests - https://github.com/jquery/jquery/blob/a644101ed04d0beacea864ce805e0c4f86ba1cd1/test/unit/event.js#L2703, https://github.com/jquery/jquery/blob/a644101ed04d0beacea864ce805e0c4f86ba1cd1/test/unit/event.js#L2676
@@ -47,15 +37,10 @@ See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=
 
 * [ ] Rewrite speed framework
 
-* [ ] Explore simplification of jQuery.support
-
 * [ ] Investigate possible unnecessary modularization of some variables
 
 * [ ] Investigate possible reuse of support divs
   - See [gh-2405](https://github.com/jquery/jquery/issues/2405) for background
-
-* [x] Standardize the way we check node disconnectedness
-  - See [gh-2404](https://github.com/jquery/jquery/issues/2404)
 
 * [ ] Investigate implementing jQuery (specifically .init) as an Array subclass
   - See [gh-1754](https://github.com/jquery/jquery/issues/1754) for background
