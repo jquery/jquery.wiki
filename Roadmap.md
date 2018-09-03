@@ -8,9 +8,10 @@ See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=
 * [ ] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
 * [ ] Add CSS linter for test CSS to enforce our [CSS styleguide](http://contribute.jquery.org/style-guide/css/).
 
-* [ ] Potential use of new DOM/ES features , if they improve performance (e.g., [gh-1868](https://github.com/jquery/jquery/issues/1868) and [gh-1753](https://github.com/jquery/jquery/issues/1753))
+* [ ] Potential use of new DOM/ES features (e.g., [gh-1868](https://github.com/jquery/jquery/issues/1868) and [gh-1753](https://github.com/jquery/jquery/issues/1753))
   - Historically, new DOM/ES features have not been performant so we'll need to jsperf them and weigh against increased code size and complexity.
   - May need new API surface for things like `.usedStyle` and it may be master-only
+  - Replace `document.hidden` with `document.visibilityState`
 
 * [ ] Start using ES6 modules and transpile to other formats.
 
