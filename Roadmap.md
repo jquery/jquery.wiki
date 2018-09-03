@@ -2,7 +2,7 @@
 
 See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=is%3Aissue+milestone%3A3.4.0+is%3Aopen).
 
-## Ongoing work and applicable principles
+## Ongoing work and ideas
 
 * [ ] Limit all test suite selection operations to #qunit-fixture (see https://github.com/jquery/jquery/issues/2880)
 * [ ] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
@@ -30,6 +30,9 @@ See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=
   - See [gh-1731](https://github.com/jquery/jquery/issues/1731) for background.
 
 * [ ] Drop Node.js <4 support in 2017
+
+* [ ] Store dist output from Travis builds somewhere
+  - See [gh-4031](https://github.com/jquery/jquery/issues/4031) for background.
 
 ## Refactoring efforts
 
