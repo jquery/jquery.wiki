@@ -97,3 +97,12 @@ Some browsers provide a "Quirks Mode" that does not conform to the standard W3C 
 **For further reference**:
 
 * [Quirks Mode on Wikipedia](http://en.wikipedia.org/wiki/Quirks_mode)
+
+## `outerHeight()` behavior for tables with captions
+
+The spec is unclear whether `getComputedStyle(table).height` should take table's caption into account or not. Firefox doesn't include it while Chrome does. As long as it's not clear which of those behavior is expected, we're not going to normalize in either direction.
+
+**For further reference**:
+
+* [A comment on the jQuery issue #4105 summarizing the situation](https://github.com/jquery/jquery/issues/4105#issuecomment-462445609)
+* [A Firefox issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1520264)
