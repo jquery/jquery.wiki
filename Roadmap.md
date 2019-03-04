@@ -4,6 +4,7 @@ See issue tracker for [3.4.0 tickets](https://github.com/jquery/jquery/issues?q=
 
 ## Ongoing work and ideas
 
+* [ ] Migrate jQuery API to Jekyll and GitHub Pages
 * [ ] Limit all test suite selection operations to #qunit-fixture (see https://github.com/jquery/jquery/issues/2880)
 * [ ] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
 * [ ] Add CSS linter for test CSS to enforce our [CSS styleguide](http://contribute.jquery.org/style-guide/css/).
