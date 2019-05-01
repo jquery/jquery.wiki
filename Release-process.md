@@ -37,4 +37,3 @@ git push origin master --tags
   - Send mscdn-jquery-a.b.c.zip
 * Email CDNJS folks ryan@ryankirkman and thomasalwyndavis@gmail
   - Just point them to the CDN copies
-* For jsFiddle, open an issue on the [jsfiddle issues repo](https://github.com/jsfiddle/jsfiddle-issues/issues) with a link to the blog post.
