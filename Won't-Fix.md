@@ -106,3 +106,15 @@ The spec is unclear whether `getComputedStyle(table).height` should take table's
 
 * [A comment on the jQuery issue #4105 summarizing the situation](https://github.com/jquery/jquery/issues/4105#issuecomment-462445609)
 * [A Firefox issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1520264)
+
+## Passing `documentFragment` to the API for manipulation or traversal
+
+jQuery uses document fragments internally and doesn't expect them to be passed as API inputs. 
+
+**For further reference**:
+
+* [trac-9903 - Slow DOM manipulation because .append() can't use documentFragments](https://bugs.jquery.com/ticket/9903)
+* [trac-11566 - node.append et al. does not work when node is a DocumentFragment](https://bugs.jquery.com/ticket/11566)
+* [trac-13545 - .find breaks with documentfragments](https://bugs.jquery.com/ticket/13545)
+* [#4317 - Is not possible to listen events on ShadowRoot](https://github.com/jquery/jquery/issues/4317)
+
