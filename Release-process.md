@@ -2,6 +2,7 @@
 * Verify good Testswarm results (alternatively, run all browsers locally)
   - http://swarm.jquery.org/project/jquery
 * Run any release-only tests, such as those in the `test/integration` folder.
+* Run tests in Safari 13 locally
 * Run tests for custom builds: -sizzle and slim build (-ajax,-effects).
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
   - Get recent authors with `grunt authors`
