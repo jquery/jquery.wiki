@@ -10,7 +10,7 @@ See issue tracker for [4.0.0 tickets](https://github.com/jquery/jquery/issues?ut
 
 * [ ] Migrate jQuery API to Jekyll and GitHub Pages
 * [ ] Migrate CI to GitHub Actions and migrate testwarm to karma + browserstack
-* [ ] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
+* [x] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
 * [ ] Add CSS linter for test CSS to enforce our [CSS styleguide](http://contribute.jquery.org/style-guide/css/).
 
 * [ ] Potential use of new DOM/ES features (e.g., [gh-1868](https://github.com/jquery/jquery/issues/1868) and [gh-1753](https://github.com/jquery/jquery/issues/1753))
