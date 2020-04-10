@@ -33,8 +33,8 @@ npm version patch
 git push origin master --tags
 ```
 * Email hosted-libraries@google for Google CDN
-  - Send googlecdn-jquery-a.b.c.zip
+  - Send googlecdn-jquery-a.b.c.zip via a dropbox link
 * Email damian.edwards@microsoft, Pranav.Rastogi@microsoft, and Chris.Sfanos@microsoft
-  - Send mscdn-jquery-a.b.c.zip
+  - Send mscdn-jquery-a.b.c.zip via a dropbox link
 * Email CDNJS folks ryan@ryankirkman and thomasalwyndavis@gmail
   - Just point them to the CDN copies
