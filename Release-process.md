@@ -1,6 +1,8 @@
 * Ensure all milestoned issues/PRs are closed, or reassign to new milestone
 * Verify good Testswarm results (alternatively, run all browsers locally)
   - http://swarm.jquery.org/project/jquery
+* Verify the latest Travis build for the proper branch (`master` or `3.x-stable`) is green. If not, run `npm test` locally.
+  - https://travis-ci.org/github/jquery/jquery/branches
 * Run any release-only tests, such as those in the `test/integration` folder.
 * Run tests in Safari 13 locally
 * Make sure latest Travis build for [a relevant branch](https://travis-ci.org/jquery/jquery/branches) is green; if not, restart a job or run `npm test` locally to verify.
