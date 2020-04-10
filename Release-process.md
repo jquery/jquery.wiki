@@ -8,6 +8,10 @@
   - Get recent authors with `grunt authors`
   - Look for *bad* names/emails and update `.mailmap` using real data from CLA sheet if needed
   - Run `grunt authors` again, tack new emails onto AUTHORS.txt
+* Create draft blog post on blog.jquery.com; save the link, it will be needed during the `jquery-release` process
+  - Highlight major changes and reason for release
+  - Add contributor list generated above
+  - Add changelog generated above
 * Do release using instructions at [jquery-release project README](https://github.com/jquery/jquery-release#readme)
   - Be sure to clone a CLEAN copy, don't reuse
   - Target something other than jquery/jquery (like your own fork) for a dry run
@@ -15,10 +19,6 @@
   - jquery-VER.js, jquery-VER.min.js, jquery-VER.min.map
   - jquery.js, jquery.min.js, jquery.min.map
   - mscdn-jquery-VER.zip, googlecdn-jquery-VER.zip
-* Create draft blog post on blog.jquery.com
-  - Highlight major changes and reason for release
-  - Add contributor list generated above
-  - Add changelog generated above
 * Publish post on http://blog.jquery.com
 * Tweet the release on http://twitter.com
 
