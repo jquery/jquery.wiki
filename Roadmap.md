@@ -1,10 +1,10 @@
-## jQuery 3.5.0
+## jQuery 3.6.0
 
-See issue tracker for [3.5.0 tickets](https://github.com/jquery/jquery/issues?q=is%3Aopen+is%3Aissue+milestone%3A3.5.0).
+See issue tracker for [3.6.0 tickets](https://github.com/jquery/jquery/milestone/22).
 
 ## jQuery 4.0.0
 
-See issue tracker for [4.0.0 tickets](https://github.com/jquery/jquery/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+milestone%3A4.0.0).
+See issue tracker for [4.0.0 tickets](https://github.com/jquery/jquery/milestone/7).
 
 ## Ongoing work and ideas
 
