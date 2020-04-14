@@ -1,5 +1,5 @@
 * Ensure all milestoned issues/PRs are closed, or reassign to new milestone
-* Verify good Testswarm results (alternatively, run all browsers locally)
+* Verify good Testswarm results; run tests in browsers which failed some tests locally (sometimes it's caused by TestSwarm itself):
   - http://swarm.jquery.org/project/jquery
 * Run any release-only tests, such as those in the `test/integration` folder.
 * Run tests in iOS 13 locally as it's temporarily disabled on TestSwarm due to BrowserStack issues.
