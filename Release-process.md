@@ -38,4 +38,4 @@ git push origin master --tags
 * Email damian.edwards@microsoft, Pranav.Rastogi@microsoft, and Chris.Sfanos@microsoft
   - Send mscdn-jquery-a.b.c.zip via a dropbox link
 * Email CDNJS folks ryan@ryankirkman and thomasalwyndavis@gmail
-  - Just point them to the CDN copies
+  - Just point them to the blog post, which has links to the CDN copies.
