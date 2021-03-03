@@ -19,6 +19,7 @@
   - jquery.js, jquery.min.js, jquery.min.map
   - mscdn-jquery-VER.zip, googlecdn-jquery-VER.zip
 * Publish post on http://blog.jquery.com
+* Add a link to the blog post and a short description of the release to GitHub releases.
 * Tweet the release on http://twitter.com
 
 == beta and release candidates can stop here ==
