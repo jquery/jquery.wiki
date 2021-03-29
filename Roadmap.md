@@ -15,7 +15,7 @@ See issue tracker for [4.0.0 tickets](https://github.com/jquery/jquery/milestone
 
 * [ ] Potential use of new DOM/ES features (e.g., [gh-1868](https://github.com/jquery/jquery/issues/1868) and [gh-1753](https://github.com/jquery/jquery/issues/1753))
   - Historically, new DOM/ES features have not been performant so we'll need to test them and weigh against increased code size and complexity.
-  - May need new API surface for things like `.usedStyle` and it may be master-only
+  - May need new API surface for things like `.usedStyle` and it may be main-only
   - Replace `document.hidden` with `document.visibilityState`
 
 * [x] Start using ES6 modules and transpile to other formats.
