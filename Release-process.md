@@ -31,7 +31,7 @@ git pull jquery/jquery.com
 # (Edit to update index.html and download.md here)
 git commit
 npm version patch
-git push origin master --tags
+git push origin main --tags
 ```
 * Email hosted-libraries@google for Google CDN
   - Send googlecdn-jquery-a.b.c.zip via a dropbox link
