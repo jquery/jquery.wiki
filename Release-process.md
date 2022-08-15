@@ -9,8 +9,8 @@
   - Run `grunt authors` again, tack new emails onto AUTHORS.txt
 * Create draft blog post on blog.jquery.com; save the link, it will be needed during the `jquery-release` process
   - Highlight major changes and reason for release
-  - Add contributor list generated above
-  - Add changelog generated above
+  - Add contributor list generated in the below release script
+  - Add changelog generated in the below release script
 * Do release using instructions at [jquery-release project README](https://github.com/jquery/jquery-release#readme)
   - Be sure to clone a CLEAN copy, don't reuse
   - Target something other than jquery/jquery (like your own fork) for a dry run
