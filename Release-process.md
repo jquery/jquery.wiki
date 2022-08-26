@@ -26,13 +26,15 @@
 
 * Close the milestone matching the current release: https://github.com/jquery/jquery/milestones
 * Update the shipping version on http://jquery.com home page 
-```js
+
+```sh
 git pull jquery/jquery.com
-# (Edit to update index.html and download.md here)
+# Edit index.html and download.md
 git commit
 npm version patch
 git push origin main --tags
 ```
+
 * Email hosted-libraries@google for Google CDN
   - Send googlecdn-jquery-a.b.c.zip via a dropbox link
 * Email damian.edwards@microsoft, Pranav.Rastogi@microsoft, and Chris.Sfanos@microsoft
