@@ -3,26 +3,26 @@
 * Avoid the need for a `jQuery.Event` wrapper
 * Eliminate manual `.trigger()` bubbling and method calls
 * Remove special events hooks
-* Provide backcompat through Migrate 4.0
+* Provide backcompat through Migrate 5.0
 
 ## Support all addEventListener options
 Standards consensus is emerging for additional options to DOM `addEventListener` for things like [passive listeners](https://github.com/jquery/jquery/issues/2871) and [delegated events](https://github.com/whatwg/dom/issues/215). Users should have access to those features while using jQuery.
 
 Some of these newly defined features might supplant jQuery's own functionality, such as delegated events. We should work with the standards orgs to ensure that they don't define an implementation that contradicts ours without a strong reason. The jQuery implementation could act as a polyfill and we could defer to the native implementation when it is present. 
 
-Ideally the majority of this could be done in a "future-proof" way so that if a new option is defined it is not *always* necessary for jQuery code to change in order to support it. That depends on the extent to which jQuery's event implementation interprets and implements semantics; I hope jQuery 4.0 will need to do that a lot less.
+Ideally the majority of this could be done in a "future-proof" way so that if a new option is defined it is not *always* necessary for jQuery code to change in order to support it. That depends on the extent to which jQuery's event implementation interprets and implements semantics; I hope jQuery 5.0 will need to do that a lot less.
 
 Potential issues:
 * Multiplexing: We can no longer use a single `addEventListener` call for each elem+type combination. The easiest way to deal with that is by using 1:1 jQuery handler to native handler.
 * Compatibility: Lots of code looks at `jQuery._data("events")` including Firefox dev tools and we are sure to break it to some extent when we change data structures to demultiplex the handlers.
-* Premature spec: If we do need to do option-specific work we may be screwed if they change semantics after we've shipped 4.0 and we have to support "the wrong way" for a while.
+* Premature spec: If we do need to do option-specific work we may be screwed if they change semantics after we've shipped 5.0 and we have to support "the wrong way" for a while.
 * Plain objects: It may be hard to support event triggering on things that are not DOM elements and still delegate more of the work (propagation, default action) to the native layer.
 * Bookkeeping: We still need to ensure that events are properly handled in `.clone()` and `jQuery.cleanData()`.
 
 ## Avoid the need for a `jQuery.Event` wrapper
 jQuery passes its own `jQuery.Event` object to the handler instead of the native event object. This creates no end of confusion when people find that *some* but not *all* properties are in `event` and that they have to use `event.originalEvent` to get the rest. jQuery has the ability to copy more properties but there is a size and performance tradeoff in making the list longer, even with the improvements in jQuery 3.0.
 
-We will never be able to maintain a complete list of all the properties people need on every event type. An `Event` is a [host object](http://es5.github.io/#x4.3.8) and can't be extended for example with `Object.create( event )` to use it as the prototype for our own object. The new ES6 `Proxy` could be used but it will be [several years](http://caniuse.com/#feat=proxy) before jQuery's supported browsers all have it and it is much slower to access which could be a problem for high-frequency events. None of these approaches seem viable, at least for 4.0.
+We will never be able to maintain a complete list of all the properties people need on every event type. An `Event` is a [host object](http://es5.github.io/#x4.3.8) and can't be extended for example with `Object.create( event )` to use it as the prototype for our own object. The new ES6 `Proxy` could be used but it will be [several years](http://caniuse.com/#feat=proxy) before jQuery's supported browsers all have it and it is much slower to access which could be a problem for high-frequency events. None of these approaches seem viable, at least for 5.0.
 
 It would be better to pass in the native DOM `Event` object. Modern browsers [seem to allow](http://jsbin.com/xepuyu/edit?html,js,console,output) adding new properties but don't allow overwriting existing ones, so we have at least a bit of wiggle room in making a native object look like `jQuery.Event` as long as we don't need to overwrite. For example, we could add an `originalEvent` property to the native event so existing code that uses `event.originalEvent.data` would work without modification.
 This would also mean that manual event triggering would use a native event. For compatibility reasons we could keep the `jQuery.Event` constructor but have it generate and return a native [`CustomEvent`](http://caniuse.com/#feat=customevent) that we use to trigger. Users who want to trigger a specific native event such as `MouseEvent` can construct it themselves and `.trigger( eventObject )`. 
@@ -44,7 +44,7 @@ Ideally we'd be able to reuse the pretty names in the jQuery API namespace so th
 
 Potential issues:
 * User code may be calling `.trigger()` only to get the handlers to run (e.g., at initialization) or primarily to get the DOM method to run (e.g. setting focus). We can't tell which from the code but might be able to make some guesses based on event type and the presence of a same-name method on the element.
-* Using DOM `.dispatchEvent()` will mean that jQuery 4.0 `.trigger()` invokes native event handlers where previous versions did not. This is either a great new feature or an unexpected incompatible behavior. :imp:
+* Using DOM `.dispatchEvent()` will mean that jQuery 5.0 `.trigger()` invokes native event handlers where previous versions did not. This is either a great new feature or an unexpected incompatible behavior. :imp:
 * Plain objects: It may be hard to support event triggering on things that are not DOM elements and still delegate more of the work (propagation, default action) to the native layer.
 
 ## Remove special events hooks
@@ -57,10 +57,10 @@ Potential issues:
 * https://github.com/jquery/jquery-mousewheel 
 * https://github.com/search?q=jQuery.event.special&ref=simplesearch 
 
-## Provide backcompat through Migrate 4.0
-This is a lot of significant changes and no matter how soon or how loudly we talk about this there will be a lot of code affected. We can put most of the old behavior into Migrate 4.0 and issue warnings for things that we know to be deprecated or removed such as events on plain objects. We can put the special event hooks back and honor them, using all the old manual event triggering and plumbing. We can issue warnings for any access to `jQuery._data("events")` and even create a compatible structure on the fly when it's fetched.
+## Provide backcompat through Migrate 5.0
+This is a lot of significant changes and no matter how soon or how loudly we talk about this there will be a lot of code affected. We can put most of the old behavior into Migrate 5.0 and issue warnings for things that we know to be deprecated or removed such as events on plain objects. We can put the special event hooks back and honor them, using all the old manual event triggering and plumbing. We can issue warnings for any access to `jQuery._data("events")` and even create a compatible structure on the fly when it's fetched.
 
 Potential issues:
-* If 4.0 changes the behavior of existing APIs, it may be difficult for Migrate to tell whether the old or the new behavior is desired. That will make Migrate less of a just-fix-it tool and more of a use-once-and-remove-it tool. However we've dealt with this in the past too (e.g. attroperties).
+* If 5.0 changes the behavior of existing APIs, it may be difficult for Migrate to tell whether the old or the new behavior is desired. That will make Migrate less of a just-fix-it tool and more of a use-once-and-remove-it tool. However we've dealt with this in the past too (e.g. attroperties).
 
 
