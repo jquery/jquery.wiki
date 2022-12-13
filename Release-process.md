@@ -37,7 +37,7 @@ git push origin main --tags
 
 * Email hosted-libraries@google for Google CDN
   - Send googlecdn-jquery-a.b.c.zip via a dropbox link
-* Email damian.edwards@microsoft, Pranav.Rastogi@microsoft, and Chris.Sfanos@microsoft
+* Email damian.edwards@microsoft, Chris.Sfanos@microsoft
   - Send mscdn-jquery-a.b.c.zip via a dropbox link
 * Email CDNJS folks ryan@ryankirkman and thomasalwyndavis@gmail
   - Just point them to the blog post, which has links to the CDN copies.
