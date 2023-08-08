@@ -25,7 +25,9 @@
 == beta and release candidates can stop here ==
 
 * Close the milestone matching the current release: https://github.com/jquery/jquery/milestones
-* Update the shipping version on http://jquery.com home page 
+* Update jQuery on https://github.com/jquery/jquery-wp-content
+* Update jQuery on https://github.com/jquery/blog.jquery.com-theme
+* Update the shipping version on https://jquery.com home page 
 
 ```sh
 git pull jquery/jquery.com
