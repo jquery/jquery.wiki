@@ -13,6 +13,8 @@ See issue tracker for [4.0.0 tickets](https://github.com/jquery/jquery/milestone
 * [x] Check minified code for syntax errors (see https://github.com/jquery/jquery/issues/3075)
 * [ ] Add CSS linter for test CSS to enforce our [CSS styleguide](http://contribute.jquery.org/style-guide/css/).
 
+* [ ] Limit all test suite selection operations to #qunit-fixture (see https://github.com/jquery/jquery/issues/2880)
+
 * [ ] Potential use of new DOM/ES features (e.g., [gh-1868](https://github.com/jquery/jquery/issues/1868) and [gh-1753](https://github.com/jquery/jquery/issues/1753))
   - Historically, new DOM/ES features have not been performant so we'll need to test them and weigh against increased code size and complexity.
   - May need new API surface for things like `.usedStyle` and it may be main-only
