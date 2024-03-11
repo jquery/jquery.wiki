@@ -222,3 +222,44 @@ The final full version of `exports` & `main`:
 },
 "main": "dist/jquery.js",
 ```
+
+## FAQ
+
+### Why are you not handling the `development` & `production` conditions?
+
+Some tools, like [Webpack](https://webpack.js.org/guides/package-exports/#optimizations) or [Parcel](https://parceljs.org/features/dependency-resolution/#conditional-exports) support the `development` & `production` conditions. They can be especially useful if a library ships different development code, e.g. adding some debugging features. Some other tools, like [Rollup](https://www.npmjs.com/package/@rollup/plugin-node-resolve#exportconditions), does not support these conditions.
+
+In jQuery, the only difference between the development & production builds are that the latter is minified. Most workflows caring about the file size already include the minification step that also minifies vendors, though, so pointing to the minified jQuery version wouldn't help much. On the other hand, handling these conditions would greatly enlarge an already huge `exports` definition - we'd have to split almost every current path to its `development` & `production` versions. All the wrapper files would need to be doubled as well. For example, the section for just the `.` entry point would look like the following:
+```json
+".": {
+  "node": {
+    "import": {
+        "production": "./dist-module/jquery.node-module-wrapper.min.js",
+        "default": "./dist-module/jquery.node-module-wrapper.js"
+    }
+    "production": "./dist/jquery.min.js",
+    "default": "./dist/jquery.js"
+  },
+  "module": {
+    "import": {
+        "production": "./dist-module/jquery.module.min.js",
+        "default": "./dist-module/jquery.module.js"
+    },
+    "production": "./dist/jquery.bundler-require-wrapper.min.js",
+    "default": "./dist/jquery.bundler-require-wrapper.js"
+  },
+  "import": {
+    "production": "./dist-module/jquery.module.min.js",
+    "default": "./dist-module/jquery.module.js"
+  },
+  "production": "./dist/jquery.min.js",
+  "default": "./dist/jquery.js"
+}
+```
+For now, we decided to avoid this complexity.
+
+### Why are you not handling the X condition?
+
+The only entry points Node.js supports are `node`, `node-addons`, `import`, `require`, and `default`. However, [Node docs themselves mention a few other conditions](https://nodejs.org/api/packages.html#package-entry-points): `types`, `browser`, `development` & `production`. We don't provide types and we ship the same API to Node.js & the browser - while Node doesn't have a browser-compatible global `window`, one can simulate it via jsdom. We've already discussed the `development` & `production` conditions.
+
+In general, adding support for a new condition can be done in a minor release; it's not a breaking change. For this first release, we're trying to do only as much as it's needed to fulfill our requirements.
