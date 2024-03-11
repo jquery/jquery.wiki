@@ -1,3 +1,5 @@
+# jQuery 4 `exports` explainer
+
 ## Summary
 
 **NOTE: this doc explains a future 4.0 design as implemented in PR https://github.com/jquery/jquery/pull/5429. This is work in progress, further changes may happen before the final release; this doc will be updated in such a case.**
@@ -129,7 +131,11 @@ Our updated `exports` definition:
 }
 ```
 
-We handled Node.js. Bundlers don't usually report the `node` condition. However, they usually report the `module` one, regardless of whether the ESM `import` or the CommonJS `require` is used to fetch the library[^bundlers-rules]. It seems we could just duplicate the `node` section, changing the key from `node` to `module`. However, some bundlers have pure ESM modes where CommonJS is not recognized at all; one such example is Rollup. We need to serve a pure ESM version to them.
+We handled Node.js. Bundlers don't usually report the `node` condition. However, they usually report the `module` one, regardless of whether the ESM `import` or the CommonJS `require` is used to fetch the library.
+
+<sub>Note: this is because bundlers have more relaxed rules as opposed to Node.js and allow not only ESM files fetching CommonJS ones via `import` but also allow CommonJS files to synchronously fetch ESM files via `require`. It's possible as bundlers... well, bundle: they can merge multiple input files into one bundle with synchronous access between parts.</sub>
+
+It seems we could just duplicate the `node` section, changing the key from `node` to `module`. However, some bundlers have pure ESM modes where CommonJS is not recognized at all; one such example is Rollup. We need to serve a pure ESM version to them.
 
 To solve this issue, we use a similar solution as for Node.js but reversed - i.e., we ship a pure ESM version but the CommonJS one, contained in the `jquery.bundler-require-wrapper.js` file, is just re-exporting the ESM one:
 ```js
@@ -172,5 +178,3 @@ With these assumptions, we can just serve the CommonJS version to Node and the E
   "default": "./dist/jquery.factory.js"
 }
 ```
-
-[^bundlers-rules] This is because bundlers have more relaxed rules as opposed to Node.js and allow not only ESM files fetching CommonJS ones via `import` but also allow CommonJS files to synchronously fetch ESM files via `require`. It's possible as bundlers... well, bundle: they can merge multiple input files into one bundle with synchronous access between parts.
