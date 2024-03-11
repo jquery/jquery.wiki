@@ -176,3 +176,49 @@ With these assumptions, we can just serve the CommonJS version to Node and the E
   "default": "./dist/jquery.factory.js"
 }
 ```
+
+### Final version
+
+The final full version of `exports` & `main`:
+```json
+"exports": {
+  ".": {
+    "node": {
+      "import": "./dist-module/jquery.node-module-wrapper.js",
+      "default": "./dist/jquery.js"
+    },
+    "module": {
+      "import": "./dist-module/jquery.module.js",
+      "default": "./dist/jquery.bundler-require-wrapper.js"
+    },
+    "import": "./dist-module/jquery.module.js",
+    "default": "./dist/jquery.js"
+  },
+  "./slim": {
+    "node": {
+      "import": "./dist-module/jquery.node-module-wrapper.slim.js",
+      "default": "./dist/jquery.slim.js"
+    },
+    "module": {
+      "import": "./dist-module/jquery.slim.module.js",
+      "default": "./dist/jquery.bundler-require-wrapper.slim.js"
+    },
+    "import": "./dist-module/jquery.slim.module.js",
+    "default": "./dist/jquery.slim.js"
+  },
+  "./factory": {
+    "node": "./dist/jquery.factory.js",
+    "module": "./dist-module/jquery.factory.module.js",
+    "import": "./dist-module/jquery.factory.module.js",
+    "default": "./dist/jquery.factory.js"
+  },
+  "./factory-slim": {
+    "node": "./dist/jquery.factory.slim.js",
+    "module": "./dist-module/jquery.factory.slim.module.js",
+    "import": "./dist-module/jquery.factory.slim.module.js",
+    "default": "./dist/jquery.factory.slim.js"
+  },
+  "./src/*.js": "./src/*.js"
+},
+"main": "dist/jquery.js",
+```
