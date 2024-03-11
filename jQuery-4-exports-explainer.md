@@ -88,7 +88,7 @@ We are keeping `main` for backwards compatibility with tools not supporting `exp
 
 The line `"./src/*.js": "./src/*.js"` exposes all JS files in `src` as-is. We don't guarantee any stability here.
 
-The first four expors form two groups: `"."` will look almost identical to `"./slim"` and `"./factory"` to `"./factory-slim"`. We will only discuss non-slim versions.
+The first four exports form two groups: `"."` will look almost identical to `"./slim"` and `"./factory"` to `"./factory-slim"`. We will only discuss non-slim versions.
 
 ### The main entry point: `.`
 
