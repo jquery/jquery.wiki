@@ -1,5 +1,3 @@
-# jQuery 4 `exports` explainer
-
 ## Summary
 
 **NOTE: this doc explains a future 4.0 design as implemented in PR https://github.com/jquery/jquery/pull/5429. This is work in progress, further changes may happen before the final release; this doc will be updated in such a case.**
@@ -161,7 +159,7 @@ The final section for entry point `.` looks like the following:
 }
 ```
 
-### The factory entry point: `.`
+### The factory entry point: `./factory`
 
 For the factory entry point, we could follow the same strategy as for the main `.` one. That would require two extra wrapper files (four if you count the slim versions). However, we can simplify it a bit, leveraging the fact that factory entry points are new, they are not meant to be usable from browser script tags and we have more freedom when it comes to their APIs.
 
