@@ -1,5 +1,3 @@
-# jQuery 4 `exports` explainer
-
 ## Summary
 
 **NOTE: this doc explains a future 4.0 design as implemented in PR https://github.com/jquery/jquery/pull/5429. This is work in progress, further changes may happen before the final release; this doc will be updated in such a case.**
