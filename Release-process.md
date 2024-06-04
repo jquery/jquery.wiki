@@ -28,7 +28,7 @@
 * Update jQuery on https://github.com/jquery/jquery-wp-content
 * Update jQuery on https://github.com/jquery/blog.jquery.com-theme
 * Update the shipping version on https://jquery.com home page 
-* Update latest version on detect.jquery.com and healthyweb.org.
+* Update latest jQuery version for [healthyweb.org](https://github.com/jquery/healthyweb.org/blob/main/wrangler.toml).
 
 ```sh
 git pull jquery/jquery.com
