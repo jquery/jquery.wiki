@@ -1,6 +1,14 @@
 * Ensure all milestoned issues/PRs are closed, or reassign to new milestone
-* Verify good Testswarm results; run tests in browsers which failed some tests locally (sometimes it's caused by TestSwarm itself):
-  - http://swarm.jquery.org/project/jquery
+* Verify good test results; run tests in browsers which failed some tests:
+  - for `main`:
+    - Node tests: https://github.com/jquery/jquery/actions/workflows/node.js.yml?query=branch%3Amain
+    - BrowserStack tests: https://github.com/jquery/jquery/actions/workflows/browserstack.yml?query=branch%3Amain
+  - for `3.x-stable`:
+    - Node tests: https://github.com/jquery/jquery/actions/workflows/node.js.yml?query=branch%3A3.x-stable
+    - BrowserStack tests: https://github.com/jquery/jquery/actions/workflows/browserstack.yml?query=branch%3A3.x-stable
+* If this is a `3.x` release, run the full test suite manually on BrowserStack Live on the following browsers which no longer work properly in CI:
+  - iOS 10
+  - iOS 7
 * Run any release-only tests, such as those in the `test/integration` folder.
 * Make sure latest [GitHub CI build](https://github.com/jquery/jquery/actions) for the relevant is green; if not, restart a job or run `npm test` locally to verify.
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
