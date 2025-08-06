@@ -12,9 +12,9 @@
 * Run any release-only tests, such as those in the `test/integration` folder.
 * Make sure latest [GitHub CI build](https://github.com/jquery/jquery/actions) for the relevant is green; if not, restart a job or run `npm test` locally to verify.
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
-  - Get recent authors with `grunt authors`
+  - Run the check: `npm run authors:check`; if it succeeds, you can skip the next sub-steps
   - Look for *bad* names/emails and update `.mailmap` using real data from CLA sheet if needed
-  - Run `grunt authors` again, tack new emails onto AUTHORS.txt
+  - Run `npm run authors:update` to update AUTHORS.txt
 * Create draft blog post on blog.jquery.com; save the link, it will be needed during the `jquery-release` process
   - Highlight major changes and reason for release
   - Add contributor list generated in the below release script
