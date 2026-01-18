@@ -1,8 +1,6 @@
 ## Summary
 
-**NOTE: this doc explains a future 4.0 design as present in jQuery 4.0.0-rc.1. This is work in progress, further changes may happen before the final release; this doc will be updated in such a case.**
-
-jQuery 4.0 will ship with `exports` in its `package.json`. `exports` allow to expose multiple entry points, hide implementation details, serve different files to `import` vs. `require` and many more.
+jQuery 4.0 ships with `exports` in its `package.json`. `exports` allow to expose multiple entry points, hide implementation details, serve different files to `import` vs. `require` and many more.
 
 This doc explains all the choices behind the jQuery 4.0 `exports` definition.
 
