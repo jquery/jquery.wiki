@@ -25,7 +25,7 @@
 * Verify that files were created correctly by jquery-release
   - jquery-VER.js, jquery-VER.min.js, jquery-VER.min.map
   - jquery.js, jquery.min.js, jquery.min.map
-  - mscdn-jquery-VER.zip, googlecdn-jquery-VER.zip
+  - googlecdn-jquery-VER.zip
 * Publish post on http://blog.jquery.com
 * Add a link to the blog post and a short description of the release to GitHub releases.
 * Post the release on Mastodon and Twitter.
@@ -48,7 +48,3 @@ git push origin main --tags
 
 * Email hosted-libraries@google for Google CDN
   - Send googlecdn-jquery-a.b.c.zip via a dropbox link
-* Email damian.edwards@microsoft, Chris.Sfanos@microsoft
-  - Send mscdn-jquery-a.b.c.zip via a dropbox link
-* Email CDNJS folks ryan@ryankirkman and thomasalwyndavis@gmail
-  - Just point them to the blog post, which has links to the CDN copies.
