@@ -10,7 +10,6 @@
   - iOS 10
   - iOS 7
 * Run any release-only tests, such as those in the `test/integration` folder.
-* Make sure latest [GitHub CI build](https://github.com/jquery/jquery/actions) for the relevant is green; if not, restart a job or run `npm test` locally to verify.
 * Ensure AUTHORS.txt file is up to date (jquery-release will abort otherwise)
   - Run the check: `npm run authors:check`; if it succeeds, you can skip the next sub-steps
   - Look for *bad* names/emails and update `.mailmap` using real data from CLA sheet if needed
