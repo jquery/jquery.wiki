@@ -29,7 +29,6 @@
 
 * Close the milestone matching the current release: https://github.com/jquery/jquery/milestones
 * Update jQuery on https://github.com/jquery/jquery-wp-content
-* Update jQuery on https://github.com/jquery/blog.jquery.com-theme
 * Update latest jQuery version for [healthyweb.org](https://github.com/jquery/healthyweb.org/blob/main/wrangler.toml).
 * Update the shipping version on https://jquery.com home page 
 
